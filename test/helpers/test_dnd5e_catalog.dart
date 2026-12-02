@@ -14,6 +14,18 @@ class TestDnd5eCatalog implements Dnd5eCatalog {
   final Map<String, bool> Function(Object? addSpellsData)? onExtractSpellDescriptors;
   final Set<String> Function(Object? addSpellsData)? onExtractSpellNames;
   final List<FeatureGrant> Function(Object? addSpellsData, String ownerPrefix, String ownerSlug)? onExtractBonusSpells;
+  final CatalogSpecies? Function(String slug)? onFindSpecies;
+  final CatalogSubrace? Function(String slug)? onFindSubrace;
+  final CatalogBackground? Function(String slug)? onFindBackground;
+  final CatalogClassDetails? Function(String slug, String? displayName)? onFindClassDetails;
+  final CatalogSubclass? Function({
+    required String subclassSlug,
+    required String classSlug,
+    String? displayName,
+    required RulesetEdition edition,
+  })? onFindSubclass;
+  final CatalogFeatureOption? Function(String idOrName)? onFindFeatureOption;
+  final CatalogSpell? Function(String slug)? onFindSpell;
 
   const TestDnd5eCatalog({
     this.onFindClass,
@@ -26,6 +38,13 @@ class TestDnd5eCatalog implements Dnd5eCatalog {
     this.onExtractSpellDescriptors,
     this.onExtractSpellNames,
     this.onExtractBonusSpells,
+    this.onFindSpecies,
+    this.onFindSubrace,
+    this.onFindBackground,
+    this.onFindClassDetails,
+    this.onFindSubclass,
+    this.onFindFeatureOption,
+    this.onFindSpell,
   });
 
   @override
@@ -74,4 +93,44 @@ class TestDnd5eCatalog implements Dnd5eCatalog {
   ) => onExtractBonusSpells != null
       ? onExtractBonusSpells!(addSpellsData, ownerPrefix, ownerSlug)
       : const [];
+
+  @override
+  CatalogSpecies? findSpecies(String slug) =>
+      onFindSpecies != null ? onFindSpecies!(slug) : null;
+
+  @override
+  CatalogSubrace? findSubrace(String slug) =>
+      onFindSubrace != null ? onFindSubrace!(slug) : null;
+
+  @override
+  CatalogBackground? findBackground(String slug) =>
+      onFindBackground != null ? onFindBackground!(slug) : null;
+
+  @override
+  CatalogClassDetails? findClassDetails(String slug, {String? displayName}) =>
+      onFindClassDetails != null ? onFindClassDetails!(slug, displayName) : null;
+
+  @override
+  CatalogSubclass? findSubclass({
+    required String subclassSlug,
+    required String classSlug,
+    String? displayName,
+    required RulesetEdition edition,
+  }) =>
+      onFindSubclass != null
+          ? onFindSubclass!(
+              subclassSlug: subclassSlug,
+              classSlug: classSlug,
+              displayName: displayName,
+              edition: edition,
+            )
+          : null;
+
+  @override
+  CatalogFeatureOption? findFeatureOption(String idOrName) =>
+      onFindFeatureOption != null ? onFindFeatureOption!(idOrName) : null;
+
+  @override
+  CatalogSpell? findSpell(String slug) =>
+      onFindSpell != null ? onFindSpell!(slug) : null;
 }

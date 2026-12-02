@@ -1,9 +1,10 @@
 path	floor
-TOTAL	75.5
-lib/src/attributes/dnd5e_attributes.dart	59.2
+TOTAL	76.5
+lib/src/attributes/dnd5e_attributes.dart	77.8
 lib/src/attributes/dnd_5e_attribute_system.dart	18.1
 lib/src/attributes/dnd_5e_rules_engine.dart	44.4
-lib/src/catalog/dnd5e_catalog.dart	89.8
+lib/src/catalog/dnd5e_catalog.dart	95.0
+lib/src/character_rules/skill_trait_resolver.dart	81.2
 lib/src/combat/combat_odds.dart	100.0
 lib/src/combat/combat_rules.dart	100.0
 lib/src/combat/damage_adjustment.dart	100.0
