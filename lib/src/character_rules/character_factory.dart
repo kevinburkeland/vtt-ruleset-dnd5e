@@ -60,7 +60,7 @@ class CharacterCreationRequest {
     this.skillProficiencies = const {},
     this.savingThrowProficiencies = const {},
     this.toolProficiencies = const [],
-    this.languages = const [],
+    this.languages = const ['Common'],
     this.startingEquipment = const [],
     this.takesStartingWealth = false,
     this.startingPurse = const PartyPurse.empty(),
