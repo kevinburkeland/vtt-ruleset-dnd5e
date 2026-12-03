@@ -20,7 +20,7 @@ class Dnd5e2014ExhaustionMechanic implements IExhaustionMechanic {
   }
 
   @override
-  bool isFatal(int tier) => tier >= 6;
+  bool isFatal(int tier) => false;
 
   @override
   String describeTierEffects(int tier) {
