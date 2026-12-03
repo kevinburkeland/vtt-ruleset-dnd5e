@@ -3,6 +3,9 @@
 One line per slice, newest first. Each line: date, slice name, what changed for a user or a developer.
 Work before Map slice 1.1 (hardening passes 0 to 12) is in the git history.
 
+## 2026-12-03
+- Network slice 1: Step 1 retire 6 cs20 mutation branches and confirm 14-day dependency look-ahead passes (Fixes 1.1, 1.2).
+
 ## 2026-12-01
 - Cleanup slice 20: Step 4 add typed catalog views (CatalogSpecies, CatalogSubrace, CatalogBackground, CatalogClassDetails, CatalogSubclass, CatalogFeatureOption, CatalogSpell, extended CatalogFeat) to Dnd5eCatalog and move SkillTraitResolver to lib/src/character_rules/skill_trait_resolver.dart with malformed-grant diagnostics and FakeDnd5eCatalog (Fixes 4.1, 4.2).
 - Cleanup slice 20: Verify zero cs19 mutation branches and confirm 14-day dependency look-ahead passes (cli_util 0.6.2 verified) (Fixes 1.1, 1.3).
