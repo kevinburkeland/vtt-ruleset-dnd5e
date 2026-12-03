@@ -231,7 +231,7 @@ abstract interface class Dnd5eCatalog {
   DomainEntity? findClass(String slug);
 
   /// Looks up a feat view by its slug.
-  CatalogFeat? findFeat(String slug);
+  // CatalogFeat? findFeat(String slug);
 
   /// Looks up a magic item view by its ID or name.
   CatalogMagicItem? findMagicItem(String idOrName);
