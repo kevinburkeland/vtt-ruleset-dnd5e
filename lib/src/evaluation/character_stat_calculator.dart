@@ -61,7 +61,7 @@ class ComputedCharacterStats {
   final int armorClass;
   final String armorClassBreakdown;
   final int maxHp;
-  final int speedFeet;
+  final int? speedFeet;
   final int initiativeBonus;
   final Map<AbilityType, int> savingThrowModifiers;
   final Map<SkillType, int> skillModifiers;
@@ -118,7 +118,7 @@ class _PhaseABaseResult {
   final int totalLevel;
   final int proficiencyBonus;
   final AbilityScores boundedBaseScores;
-  final int baseSpeedFeet;
+  final int? baseSpeedFeet;
 
   const _PhaseABaseResult({
     required this.totalLevel,
@@ -657,12 +657,16 @@ class CharacterStatCalculator {
     if (computedMaxHp < 1) computedMaxHp = 1;
 
     // D.3 Speed & Initiative
-    var speed = phaseA.baseSpeedFeet + phaseC.itemSpeedBonus;
-    speed = math.max(0, speed - phaseC.encumbrance.speedPenaltyFeet);
-    if (phaseC.exhaustion.speedMultiplier < 1.0) {
-      speed = (speed * phaseC.exhaustion.speedMultiplier).floor();
+    int? speed = phaseA.baseSpeedFeet;
+    if (speed != null) {
+      var s = speed + phaseC.itemSpeedBonus;
+      s = math.max(0, s - phaseC.encumbrance.speedPenaltyFeet);
+      if (phaseC.exhaustion.speedMultiplier < 1.0) {
+        s = (s * phaseC.exhaustion.speedMultiplier).floor();
+      }
+      s = math.max(0, s - phaseC.exhaustion.speedReductionFeet);
+      speed = s;
     }
-    speed = math.max(0, speed - phaseC.exhaustion.speedReductionFeet);
 
     final initiativeBonus =
         abilityMods[AbilityType.dexterity]! + phaseC.exhaustion.d20TestPenalty;

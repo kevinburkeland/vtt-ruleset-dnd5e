@@ -51,11 +51,11 @@ MonsterStatBlock hydrateLegacyMonsterStatBlock({
               : 'CR $crTrimmed')
           : crTrimmed);
 
-  int parseScore(String key, String legacyKey) {
+  int? parseScore(String key, String legacyKey) {
     final val = customProperties[key] ?? customProperties[legacyKey];
     if (val is num) return val.toInt();
-    if (val is String) return int.tryParse(val) ?? 10;
-    return 10;
+    if (val is String) return int.tryParse(val);
+    return null;
   }
 
   var str = parseScore('str', 'strScore');
@@ -254,12 +254,12 @@ MonsterStatBlock hydrateLegacyMonsterStatBlock({
           hp = baseHp;
           hitDice = baseSb.hitDice ?? hitDice;
         }
-        if (str == 10 &&
-            dex == 10 &&
-            con == 10 &&
-            intSc == 10 &&
-            wis == 10 &&
-            cha == 10) {
+        if (str == null &&
+            dex == null &&
+            con == null &&
+            intSc == null &&
+            wis == null &&
+            cha == null) {
           str = baseSb.strScore;
           dex = baseSb.dexScore;
           con = baseSb.conScore;
@@ -304,9 +304,8 @@ MonsterStatBlock hydrateLegacyMonsterStatBlock({
     return m?.group(1)?.trim();
   }
 
-  final speed = customProperties['speed']?.toString() ??
-      extractSpeed(actionsMarkdown) ??
-      '30 ft.';
+  final speed =
+      customProperties['speed']?.toString() ?? extractSpeed(actionsMarkdown);
   final saves = customProperties['savingThrows']?.toString() ??
       formatMapValues(customProperties['save']);
   final skills = customProperties['skills']?.toString() ??
@@ -332,11 +331,9 @@ MonsterStatBlock hydrateLegacyMonsterStatBlock({
       senses = parts.join(', ');
     }
   }
-  senses ??= 'passive Perception 10';
 
   final languages = customProperties['languages']?.toString() ??
-      formatDefenses(customProperties['languages']) ??
-      '—';
+      formatDefenses(customProperties['languages']);
 
   final hdTrimmed = hitDice?.trim();
   return MonsterStatBlock(

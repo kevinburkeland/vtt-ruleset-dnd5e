@@ -214,12 +214,12 @@ void main() {
       expect(a.hasLegendary, isTrue);
       expect(a.hasLegendaryResistance, isTrue);
       expect(a.hasLegendaryActions, isTrue);
-      expect(a.strMod, equals(a.strScore.dndModifier));
-      expect(a.dexMod, equals(a.dexScore.dndModifier));
-      expect(a.conMod, equals(a.conScore.dndModifier));
-      expect(a.intMod, equals(a.intScore.dndModifier));
-      expect(a.wisMod, equals(a.wisScore.dndModifier));
-      expect(a.chaMod, equals(a.chaScore.dndModifier));
+      expect(a.strMod, equals(a.strScore?.dndModifier));
+      expect(a.dexMod, equals(a.dexScore?.dndModifier));
+      expect(a.conMod, equals(a.conScore?.dndModifier));
+      expect(a.intMod, equals(a.intScore?.dndModifier));
+      expect(a.wisMod, equals(a.wisScore?.dndModifier));
+      expect(a.chaMod, equals(a.chaScore?.dndModifier));
 
       final modified = a.copyWith(name: 'Different Name');
       expect(modified, isNot(equals(a)));
@@ -234,6 +234,79 @@ void main() {
       );
 
       expect(SummonCategory.values, [SummonCategory.spell, SummonCategory.magicItem]);
+    });
+
+    test('Fix 6.3: missing scores, speed, senses, and languages stay null', () {
+      const bare = MonsterStatBlock(
+        id: 'unknown',
+        name: 'Unknown Creature',
+        attackBonus: 0,
+        damageDiceCount: 0,
+        damageDiceSides: 0,
+        damageBonus: 0,
+        damageType: '',
+      );
+      expect(bare.speed, isNull);
+      expect(bare.senses, isNull);
+      expect(bare.languages, isNull);
+      expect(bare.strScore, isNull);
+      expect(bare.dexScore, isNull);
+      expect(bare.conScore, isNull);
+      expect(bare.intScore, isNull);
+      expect(bare.wisScore, isNull);
+      expect(bare.chaScore, isNull);
+      expect(bare.strMod, isNull);
+
+      final fromMap = MonsterStatBlock.fromMap(const {'id': 'u', 'name': 'U'});
+      expect(fromMap.speed, isNull);
+      expect(fromMap.senses, isNull);
+      expect(fromMap.languages, isNull);
+      expect(fromMap.strScore, isNull);
+      expect(fromMap.chaScore, isNull);
+      expect(fromMap.toMap().containsKey('speed'), isFalse);
+      expect(fromMap.toMap().containsKey('strScore'), isFalse);
+
+      final sb = hydrateLegacyMonsterStatBlock(
+        id: const EntityId(slug: 'unknown-m', ruleset: RulesetVersion.v2014),
+        name: 'Unknown Monster',
+        actionsMarkdown: '',
+        attackMath: const [],
+        customProperties: const <String, dynamic>{},
+      );
+      expect(sb.speed, isNull);
+      expect(sb.senses, isNull);
+      expect(sb.languages, isNull);
+      expect(sb.strScore, isNull);
+
+      final copied = hydrateLegacyMonsterStatBlock(
+        id: const EntityId(slug: 'copied-m', ruleset: RulesetVersion.v2014),
+        name: 'Copied Monster',
+        actionsMarkdown: '**Speed:** 40 ft.',
+        attackMath: const [],
+        customProperties: const <String, dynamic>{
+          'senses': ['darkvision 60 ft.'],
+          'passive': 12,
+          '_copy': {'name': 'Base'},
+        },
+        baseStatBlockLookup: (_) => const MonsterStatBlock(
+          id: 'base',
+          name: 'Base',
+          strScore: 16,
+          dexScore: 14,
+          conScore: 12,
+          intScore: 10,
+          wisScore: 10,
+          chaScore: 8,
+          attackBonus: 5,
+          damageDiceCount: 1,
+          damageDiceSides: 8,
+          damageBonus: 3,
+          damageType: 'slashing',
+        ),
+      );
+      expect(copied.strScore, 16);
+      expect(copied.speed, '40 ft.');
+      expect(copied.senses, '[darkvision 60 ft.]');
     });
   });
 }

@@ -554,8 +554,8 @@ Map<String, dynamic> _buildGoldenPayload() {
 
   final modules = <String, IRulesetModule<Character>>{
     'Dnd5eRulesetModule': const Dnd5eRulesetModule(),
-    'Dnd5e2014Module': const Dnd5e2014Module(),
-    'Dnd5e2024Module': const Dnd5e2024Module(),
+    'Dnd5eRulesetModule.v2014': const Dnd5eRulesetModule.v2014(),
+    'Dnd5eRulesetModule.v2024': const Dnd5eRulesetModule.v2024(),
   };
   const statKeys = ['ac', 'initiative', 'perception', 'zz_unknown'];
 
@@ -676,10 +676,22 @@ void main() {
       for (var i = 0; i < oldCases.length; i++) {
         final o = Map<String, dynamic>.from(oldCases[i] as Map);
         final n = Map<String, dynamic>.from(newCases[i] as Map);
-        final oToMap = Map<String, dynamic>.from(o['toMap'] as Map)..remove('armorClass');
-        final nToMap = Map<String, dynamic>.from(n['toMap'] as Map)..remove('armorClass');
-        final oInput = Map<String, dynamic>.from(o['input'] as Map)..remove('armorClass');
-        final nInput = Map<String, dynamic>.from(n['input'] as Map)..remove('armorClass');
+        final oToMap = Map<String, dynamic>.from(o['toMap'] as Map)
+          ..remove('armorClass')
+          ..remove('languages')
+          ..remove('baseSpeedFeet');
+        final nToMap = Map<String, dynamic>.from(n['toMap'] as Map)
+          ..remove('armorClass')
+          ..remove('languages')
+          ..remove('baseSpeedFeet');
+        final oInput = Map<String, dynamic>.from(o['input'] as Map)
+          ..remove('armorClass')
+          ..remove('languages')
+          ..remove('baseSpeedFeet');
+        final nInput = Map<String, dynamic>.from(n['input'] as Map)
+          ..remove('armorClass')
+          ..remove('languages')
+          ..remove('baseSpeedFeet');
         o['toMap'] = oToMap;
         n['toMap'] = nToMap;
         o['input'] = oInput;
@@ -700,13 +712,18 @@ void main() {
         expect(n['id'], o['id']);
         final oByMod = o['byModule'] as Map<String, dynamic>;
         final nByMod = n['byModule'] as Map<String, dynamic>;
-        expect(nByMod.keys.toSet(), oByMod.keys.toSet());
+        final keyMap = {
+          'Dnd5eRulesetModule': 'Dnd5eRulesetModule',
+          'Dnd5e2014Module': 'Dnd5eRulesetModule.v2014',
+          'Dnd5e2024Module': 'Dnd5eRulesetModule.v2024',
+        };
+        expect(nByMod.keys.toSet(), oByMod.keys.map((k) => keyMap[k] ?? k).toSet());
         final caseInput = (newCases[8 + i] as Map)['input'] as Map<String, dynamic>;
         final customProps = caseInput['customProperties'] as Map<String, dynamic>? ?? const {};
         final hasAcOverride = customProps['ac'] is num;
         for (final mod in oByMod.keys) {
           final om = oByMod[mod] as Map<String, dynamic>;
-          final nm = nByMod[mod] as Map<String, dynamic>;
+          final nm = nByMod[keyMap[mod] ?? mod] as Map<String, dynamic>;
           expect(nm['initiative'], om['initiative'], reason: '${o['id']} $mod initiative');
           if (!hasAcOverride) {
             expect(nm['ac'], om['ac'], reason: '${o['id']} $mod ac');

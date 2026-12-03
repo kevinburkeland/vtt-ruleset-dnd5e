@@ -38,7 +38,7 @@ class CharacterCreationRequest {
   final List<EntityReference<Spell>> spellsKnown;
   final List<EntityReference<Spell>> spellsPrepared;
   final List<EntityReference<DomainEntity>> originFeats;
-  final int baseSpeedFeet;
+  final int? baseSpeedFeet;
   final EntityReference<DomainEntity>? startingSubclassRef;
   final Map<String, List<String>> selectedFeatureOptions;
 
@@ -60,7 +60,7 @@ class CharacterCreationRequest {
     this.skillProficiencies = const {},
     this.savingThrowProficiencies = const {},
     this.toolProficiencies = const [],
-    this.languages = const ['Common'],
+    this.languages = const [],
     this.startingEquipment = const [],
     this.takesStartingWealth = false,
     this.startingPurse = const PartyPurse.empty(),
@@ -68,7 +68,7 @@ class CharacterCreationRequest {
     this.spellsKnown = const [],
     this.spellsPrepared = const [],
     this.originFeats = const [],
-    this.baseSpeedFeet = 30,
+    this.baseSpeedFeet,
     this.startingSubclassRef,
     this.selectedFeatureOptions = const {},
   });
@@ -384,7 +384,7 @@ class Dnd5eCharacterFactory {
         spellSlots: startingSpellSlots,
       ),
       maxAttunementSlots: 3,
-      baseSpeedFeet: speciesTraits.baseSpeedFeet,
+      baseSpeedFeet: request.baseSpeedFeet ?? speciesTraits.baseSpeedFeet,
       rulesEdition: edition,
       customProperties: customProps,
     );

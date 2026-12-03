@@ -906,7 +906,7 @@ class SkillTraitResolver {
 
   /// Derives native physical and sensory traits from species
   static ({
-    int baseSpeedFeet,
+    int? baseSpeedFeet,
     int darkvisionFeet,
     int hpPerLevelBonus,
     bool powerfulBuild
@@ -924,7 +924,7 @@ class SkillTraitResolver {
         ? catalog.findSubrace(subraceSlug)
         : null;
 
-    int speed = 30;
+    int? speed;
     int darkvision = 0;
     int hpBonus = 0;
     bool powerfulBuild = false;

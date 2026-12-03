@@ -24,7 +24,7 @@ vtt_ruleset_dnd5e/
 │       ├── evaluation/               # CharacterEvaluationEngine, CharacterStatCalculator, ComputedAttackProfile
 │       ├── mechanics/                # ExhaustionState, WeaponMasteryProperty, WeaponMasteryValidator
 │       ├── models/                   # Character, CharacterProgression, FeatureGrant
-│       ├── modules/                  # Dnd5eRulesetModule, Dnd5e2014Module, Dnd5e2024Module
+│       ├── modules/                  # Dnd5eRulesetModule, Dnd5eRulesetModule
 │       ├── progression/              # CharacterProgressionEngine, LevelUpRequest, HpProgressionChoice
 │       ├── rules/                    # RulesetEdition, RulesetStrategy, Ruleset2014Strategy, Ruleset2024Strategy
 │       ├── simulation/               # Dnd5eDprSimulationStrategy (DPR calculation for the app lives in the app)

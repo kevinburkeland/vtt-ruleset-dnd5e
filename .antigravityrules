@@ -21,7 +21,7 @@ The following non-negotiable invariants govern all work in this repository. Oper
 
 ### 3. Engine Contract Conformance
 - Implements and extends abstract SPI contracts defined in `package:vtt_engine_core`:
-  - `IRulesetModule` via `Dnd5eRulesetModule`, `Dnd5e2014Module`, `Dnd5e2024Module`
+  - `IRulesetModule` via `Dnd5eRulesetModule`
   - `ICombatResolver` via `Dnd5eCombatResolver`
   - `ICurrencySystem` via `Dnd5eCurrencySystem`
   - `IAttributeSystem` via `Dnd5eAttributeSystem`

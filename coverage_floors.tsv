@@ -1,5 +1,5 @@
 path	floor
-TOTAL	77.9
+TOTAL	78.4
 lib/src/attributes/dnd5e_attributes.dart	77.8
 lib/src/attributes/dnd_5e_attribute_system.dart	18.1
 lib/src/attributes/dnd_5e_rules_engine.dart	44.4
@@ -25,8 +25,8 @@ lib/src/models/monster.dart	88.0
 lib/src/models/monster_stat_block.dart	98.5
 lib/src/models/spell.dart	75.0
 lib/src/models/spell_monster_equipment.dart	92.5
-lib/src/modules/dnd5e_ruleset_module.dart	63.7
-lib/src/modules/dnd_5e_modules.dart	36.3
+lib/src/modules/dnd5e_ruleset_module.dart	64.8
+lib/src/modules/dnd_5e_modules.dart	41.5
 lib/src/progression/character_progression_engine.dart	65.5
 lib/src/progression/level_up_rules.dart	100.0
 lib/src/rules/dnd_ruleset_strategy.dart	56.3
@@ -39,7 +39,7 @@ lib/src/spellcasting/spellcasting_rules_engine.dart	69.9
 lib/vtt_ruleset_dnd5e.dart	0.0
 lib/src/character_rules/character_actions_resolver.dart	92.3
 lib/src/character_rules/character_class_actions.dart	84.4
-lib/src/character_rules/character_factory.dart	90.0
+lib/src/character_rules/character_factory.dart	91.7
 lib/src/character_rules/character_feature_action_parser.dart	65.6
 lib/src/character_rules/character_weapon_and_spell_actions.dart	93.4
 lib/src/models/action_economy_models.dart	43.3

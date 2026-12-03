@@ -30,7 +30,7 @@ class EvaluatedCharacterStats {
   final int armorClass;
   final String armorClassBreakdown;
   final int maxHp;
-  final int speedFeet;
+  final int? speedFeet;
   final int initiativeBonus;
   final String initiativeBonusString;
   final Map<AbilityType, int> savingThrowModifiers;
@@ -637,21 +637,25 @@ class CharacterEvaluationEngine {
     }
     if (maxHp <= 0) maxHp = 1;
 
-    var speed = character.baseSpeedFeet;
-    for (final instance in character.equippedItems) {
-      if (instance.requiresAttunement && !instance.isAttuned) continue;
-      final props = getItemProperties(instance);
-      if (props['speedBonus'] is num) {
-        speed += (props['speedBonus'] as num).toInt();
+    int? speed = character.baseSpeedFeet;
+    if (speed != null) {
+      var s = speed;
+      for (final instance in character.equippedItems) {
+        if (instance.requiresAttunement && !instance.isAttuned) continue;
+        final props = getItemProperties(instance);
+        if (props['speedBonus'] is num) {
+          s += (props['speedBonus'] as num).toInt();
+        }
       }
-    }
 
-    // Subtract encumbrance & exhaustion speed penalties
-    speed = math.max(0, speed - encumbrance.speedPenaltyFeet);
-    if (exhaustion.speedMultiplier < 1.0) {
-      speed = (speed * exhaustion.speedMultiplier).floor();
+      // Subtract encumbrance & exhaustion speed penalties
+      s = math.max(0, s - encumbrance.speedPenaltyFeet);
+      if (exhaustion.speedMultiplier < 1.0) {
+        s = (s * exhaustion.speedMultiplier).floor();
+      }
+      s = math.max(0, s - exhaustion.speedReductionFeet);
+      speed = s;
     }
-    speed = math.max(0, speed - exhaustion.speedReductionFeet);
 
     final initBonus =
         abilityMods[AbilityType.dexterity]! + exhaustion.d20TestPenalty;

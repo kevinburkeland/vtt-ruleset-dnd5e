@@ -130,21 +130,21 @@ class MonsterStatBlock {
   final String? armorType;
   final int? maxHp;
   final String? hitDice;
-  final String speed;
-  final int strScore;
-  final int dexScore;
-  final int conScore;
-  final int intScore;
-  final int wisScore;
-  final int chaScore;
+  final String? speed;
+  final int? strScore;
+  final int? dexScore;
+  final int? conScore;
+  final int? intScore;
+  final int? wisScore;
+  final int? chaScore;
   final String? savingThrows;
   final String? skills;
   final String? damageVulnerabilities;
   final String? damageResistances;
   final String? damageImmunities;
   final String? conditionImmunities;
-  final String senses;
-  final String languages;
+  final String? senses;
+  final String? languages;
   final int? xp;
   final List<CreatureTrait> traits;
   final List<CreatureAction> actions;
@@ -183,21 +183,21 @@ class MonsterStatBlock {
     this.armorType,
     this.maxHp,
     this.hitDice,
-    this.speed = '30 ft.',
-    this.strScore = 10,
-    this.dexScore = 10,
-    this.conScore = 10,
-    this.intScore = 10,
-    this.wisScore = 10,
-    this.chaScore = 10,
+    this.speed,
+    this.strScore,
+    this.dexScore,
+    this.conScore,
+    this.intScore,
+    this.wisScore,
+    this.chaScore,
     this.savingThrows,
     this.skills,
     this.damageVulnerabilities,
     this.damageResistances,
     this.damageImmunities,
     this.conditionImmunities,
-    this.senses = 'passive Perception 10',
-    this.languages = '—',
+    this.senses,
+    this.languages,
     this.xp,
     this.traits = const [],
     this.actions = const [],
@@ -235,12 +235,12 @@ class MonsterStatBlock {
       traits.any((t) => t.name.toLowerCase().contains('legendary action')) ||
       actions.any((a) => a.name.toLowerCase().contains('legendary action'));
 
-  int get strMod => strScore.dndModifier;
-  int get dexMod => dexScore.dndModifier;
-  int get conMod => conScore.dndModifier;
-  int get intMod => intScore.dndModifier;
-  int get wisMod => wisScore.dndModifier;
-  int get chaMod => chaScore.dndModifier;
+  int? get strMod => strScore?.dndModifier;
+  int? get dexMod => dexScore?.dndModifier;
+  int? get conMod => conScore?.dndModifier;
+  int? get intMod => intScore?.dndModifier;
+  int? get wisMod => wisScore?.dndModifier;
+  int? get chaMod => chaScore?.dndModifier;
 
   Map<String, dynamic> toMap() => {
         'id': id,
@@ -253,13 +253,13 @@ class MonsterStatBlock {
         if (armorType != null) 'armorType': armorType,
         if (maxHp != null) 'maxHp': maxHp,
         if (hitDice != null) 'hitDice': hitDice,
-        'speed': speed,
-        'strScore': strScore,
-        'dexScore': dexScore,
-        'conScore': conScore,
-        'intScore': intScore,
-        'wisScore': wisScore,
-        'chaScore': chaScore,
+        if (speed != null) 'speed': speed,
+        if (strScore != null) 'strScore': strScore,
+        if (dexScore != null) 'dexScore': dexScore,
+        if (conScore != null) 'conScore': conScore,
+        if (intScore != null) 'intScore': intScore,
+        if (wisScore != null) 'wisScore': wisScore,
+        if (chaScore != null) 'chaScore': chaScore,
         if (savingThrows != null) 'savingThrows': savingThrows,
         if (skills != null) 'skills': skills,
         if (damageVulnerabilities != null)
@@ -268,8 +268,8 @@ class MonsterStatBlock {
         if (damageImmunities != null) 'damageImmunities': damageImmunities,
         if (conditionImmunities != null)
           'conditionImmunities': conditionImmunities,
-        'senses': senses,
-        'languages': languages,
+        if (senses != null) 'senses': senses,
+        if (languages != null) 'languages': languages,
         if (xp != null) 'xp': xp,
         'traits': traits.map((t) => t.toMap()).toList(),
         'actions': actions.map((a) => a.toMap()).toList(),
@@ -355,21 +355,21 @@ class MonsterStatBlock {
       armorType: map['armorType']?.toString(),
       maxHp: (map['maxHp'] as num?)?.toInt(),
       hitDice: map['hitDice']?.toString(),
-      speed: map['speed']?.toString() ?? '30 ft.',
-      strScore: (map['strScore'] as num?)?.toInt() ?? 10,
-      dexScore: (map['dexScore'] as num?)?.toInt() ?? 10,
-      conScore: (map['conScore'] as num?)?.toInt() ?? 10,
-      intScore: (map['intScore'] as num?)?.toInt() ?? 10,
-      wisScore: (map['wisScore'] as num?)?.toInt() ?? 10,
-      chaScore: (map['chaScore'] as num?)?.toInt() ?? 10,
+      speed: map['speed']?.toString(),
+      strScore: (map['strScore'] as num?)?.toInt(),
+      dexScore: (map['dexScore'] as num?)?.toInt(),
+      conScore: (map['conScore'] as num?)?.toInt(),
+      intScore: (map['intScore'] as num?)?.toInt(),
+      wisScore: (map['wisScore'] as num?)?.toInt(),
+      chaScore: (map['chaScore'] as num?)?.toInt(),
       savingThrows: map['savingThrows']?.toString(),
       skills: map['skills']?.toString(),
       damageVulnerabilities: map['damageVulnerabilities']?.toString(),
       damageResistances: map['damageResistances']?.toString(),
       damageImmunities: map['damageImmunities']?.toString(),
       conditionImmunities: map['conditionImmunities']?.toString(),
-      senses: map['senses']?.toString() ?? 'passive Perception 10',
-      languages: map['languages']?.toString() ?? '—',
+      senses: map['senses']?.toString(),
+      languages: map['languages']?.toString(),
       xp: (map['xp'] as num?)?.toInt(),
       traits: parseTraits(map['traits']),
       actions: parseActions(map['actions']),

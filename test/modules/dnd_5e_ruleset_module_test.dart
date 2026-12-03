@@ -3,8 +3,8 @@ import 'package:vtt_engine_core/models/generic_tabletop_primitives.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 void main() {
   group('D&D 5e Ruleset Modules (2014 RAW vs 2024 Revised) Invariants', () {
-    const module2014 = Dnd5e2014Module();
-    const module2024 = Dnd5e2024Module();
+    const module2014 = Dnd5eRulesetModule.v2014();
+    const module2024 = Dnd5eRulesetModule.v2024();
 
     test('verifies potion consumption action cost inversion', () {
       // 2014 RAW: Action

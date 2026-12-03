@@ -858,7 +858,7 @@ class Character extends TabletopCharacter {
   @override
   CharacterResourcePool get resources => _resources;
 
-  int get baseSpeedFeet => baseSpeed ?? 30;
+  int? get baseSpeedFeet => baseSpeed;
 
   factory Character({
     required EntityId id,
@@ -872,7 +872,7 @@ class Character extends TabletopCharacter {
     Map<dynamic, dynamic>? skillProficiencies,
     Set<dynamic> savingThrowProficiencies = const <dynamic>{},
     List<String> toolProficiencies = const [],
-    List<String> languages = const ['Common'],
+    List<String> languages = const [],
     List<InventoryItemInstance> inventory = const [],
     PartyPurse purse = const PartyPurse.empty(),
     Map<String, List<EntityReference<Spell>>> allocatedSpells = const {},
@@ -883,7 +883,7 @@ class Character extends TabletopCharacter {
     CharacterResourcePool resources = const CharacterResourcePool(),
     List<CharacterCondition> conditions = const [],
     int maxAttunementSlots = 3,
-    int baseSpeedFeet = 30,
+    int? baseSpeedFeet,
     String rulesetId = 'dnd5e_2014',
     RulesetEdition? rulesEdition,
     Map<String, dynamic> customProperties = const {},
@@ -932,7 +932,7 @@ class Character extends TabletopCharacter {
     Map<dynamic, dynamic>? skillProficiencies,
     this.savingThrowProficiencies = const <dynamic>{},
     this.toolProficiencies = const [],
-    super.languages = const ['Common'],
+    super.languages = const [],
     List<InventoryItemInstance> inventory = const [],
     super.purse = const PartyPurse.empty(),
     this.allocatedSpells = const {},
@@ -943,7 +943,7 @@ class Character extends TabletopCharacter {
     CharacterResourcePool resources = const CharacterResourcePool(),
     super.conditions = const [],
     this.maxAttunementSlots = 3,
-    int baseSpeedFeet = 30,
+    int? baseSpeedFeet,
     String rulesetId = 'dnd5e_2014',
     RulesetEdition? rulesEdition,
     super.customProperties = const {},
@@ -1542,7 +1542,7 @@ class Character extends TabletopCharacter {
       toolProficiencies: (map['toolProficiencies'] as List? ?? [])
           .whereType<String>()
           .toList(),
-      languages: (map['languages'] as List? ?? ['Common'])
+      languages: (map['languages'] as List? ?? const [])
           .whereType<String>()
           .toList(),
       inventory: (map['inventory'] as List? ?? [])
@@ -1591,7 +1591,7 @@ class Character extends TabletopCharacter {
           .map((c) => CharacterCondition.fromMap(Map<String, dynamic>.from(c)))
           .toList(),
       maxAttunementSlots: (map['maxAttunementSlots'] as num?)?.toInt() ?? 3,
-      baseSpeedFeet: (map['baseSpeedFeet'] as num?)?.toInt() ?? 30,
+      baseSpeedFeet: (map['baseSpeedFeet'] as num?)?.toInt() ?? (map['baseSpeed'] as num?)?.toInt(),
       rulesetId: resolvedRulesetId,
       customProperties:
           Map<String, dynamic>.from(map['customProperties'] as Map? ?? {}),
@@ -1679,7 +1679,7 @@ class Character extends TabletopCharacter {
           ? List<CharacterCondition>.unmodifiable(conditions)
           : this.conditions,
       maxAttunementSlots: maxAttunementSlots ?? this.maxAttunementSlots,
-      baseSpeedFeet: baseSpeedFeet ?? baseSpeed ?? this.baseSpeedFeet,
+      baseSpeedFeet: baseSpeedFeet ?? baseSpeed ?? this.baseSpeed,
       rulesetId: effectiveRulesetId,
       customProperties: customProperties != null
           ? deepFreezeMap(customProperties)

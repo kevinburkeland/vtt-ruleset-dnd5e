@@ -2,6 +2,7 @@ import 'package:test/test.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 
 import '../helpers/fake_dnd5e_catalog.dart';
+import '../helpers/in_memory_entity_resolver.dart';
 
 void main() {
   tearDown(() => Dnd5eRuleset.resetForTesting());
@@ -187,6 +188,70 @@ void main() {
       expect(result.character.bonusScores.intelligence, 2);
       expect(result.character.bonusScores.wisdom, 1);
       expect(result.skippedSubraceGrants, isNotEmpty);
+    });
+
+    test('Fix 6.2: missing languages and speed stay unknown (no Common or 30 ft default)', () {
+      Dnd5eRuleset.resetForTesting();
+      Dnd5eRuleset.install(const FakeDnd5eCatalog());
+
+      final ch = Dnd5eCharacterFactory.create(
+        CharacterCreationRequest(
+          characterName: 'Nameless',
+          speciesRef: EntityReference(
+            refType: EntityType.species,
+            slug: 'unknown-species',
+            displayName: 'Unknown',
+          ),
+          startingClassSlug: 'fighter',
+          startingClassDisplayName: 'Fighter',
+          startingClassHitDie: 'd10',
+          baseScores: const AbilityScores.standardArray(),
+          bonusScores: const AbilityScores.zero(),
+        ),
+      );
+
+      expect(ch.languages, isEmpty);
+      expect(ch.baseSpeedFeet, isNull);
+      final stats = CharacterEvaluationEngine.evaluate(ch);
+      expect(stats.speedFeet, isNull);
+    });
+
+    test('Fix 6.2: explicit baseSpeedFeet applies item speedBonus and exhaustion in both engines', () {
+      Dnd5eRuleset.resetForTesting();
+      Dnd5eRuleset.install(const FakeDnd5eCatalog());
+
+      final ch = Character(
+        id: const EntityId(slug: 'runner', ruleset: RulesetVersion.v2014),
+        name: 'Runner',
+        rulesEdition: RulesetEdition.v2014,
+        speciesRef: EntityReference(
+          refType: EntityType.species,
+          slug: 'human',
+          displayName: 'Human',
+        ),
+        baseSpeedFeet: 30,
+        resources: const CharacterResourcePool(exhaustionLevel: 2),
+        inventory: [
+          InventoryItemInstance(
+            instanceId: 'boots',
+            itemRef: EntityReference(
+              refType: EntityType.equipment,
+              slug: 'boots-of-speed',
+              displayName: 'Boots',
+              customProperties: const {'speedBonus': 10},
+            ),
+            isEquipped: true,
+          ),
+        ],
+      );
+
+      final evalStats = CharacterEvaluationEngine.evaluate(ch);
+      expect(evalStats.speedFeet, 30);
+      final calcStats = CharacterStatCalculator.compute(
+        ch,
+        InMemoryEntityResolver(),
+      );
+      expect(calcStats.speedFeet, 30);
     });
   });
 }
