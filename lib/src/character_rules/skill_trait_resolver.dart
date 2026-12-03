@@ -924,7 +924,7 @@ class SkillTraitResolver {
         ? catalog.findSubrace(subraceSlug)
         : null;
 
-    int? speed;
+    int? speed = 30;
     int darkvision = 0;
     int hpBonus = 0;
     bool powerfulBuild = false;
