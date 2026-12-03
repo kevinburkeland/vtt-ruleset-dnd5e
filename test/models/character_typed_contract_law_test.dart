@@ -72,6 +72,8 @@ void main() {
         ]);
 
         final c = Character(
+          languages: const [],
+          baseSpeedFeet: null,
           id: _id('char_$seed'),
           name: 'Hero $seed',
           speciesRef: _ref('human', 'Human'),
@@ -96,6 +98,8 @@ void main() {
 
     test('Fix 8.5: queryStat throws ArgumentError on unknown key and defaults to edition module for ac', () {
       final dex18Rogue = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: _id('rogue-1'),
         name: 'Dex 18 Rogue',
         speciesRef: _ref('human', 'Human'),

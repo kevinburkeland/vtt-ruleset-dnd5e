@@ -118,6 +118,8 @@ void main() {
 
           // 1. Constructor
           final constructed = Character(
+            languages: const [],
+            baseSpeedFeet: null,
             id: EntityId(
               slug: 'char-$seed',
               ruleset: edition == RulesetEdition.v2024

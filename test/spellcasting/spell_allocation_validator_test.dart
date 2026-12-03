@@ -387,6 +387,8 @@ void main() {
         'validateSpellAllocations accepts class-warlock-mystic-arcanum grant key',
         () {
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'warlock-hero', ruleset: RulesetVersion.v2024),
         name: 'Warlock Hero',
         speciesRef: const EntityReference.empty(
@@ -584,6 +586,8 @@ void main() {
 
     test('validateSpellAllocations flags orphan keys and bonus grant overflows', () {
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'wizard-hero', ruleset: RulesetVersion.v2024),
         name: 'Wizard Hero',
         speciesRef: const EntityReference.empty(

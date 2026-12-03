@@ -60,7 +60,7 @@ class CharacterCreationRequest {
     this.skillProficiencies = const {},
     this.savingThrowProficiencies = const {},
     this.toolProficiencies = const [],
-    this.languages = const [],
+    required this.languages,
     this.startingEquipment = const [],
     this.takesStartingWealth = false,
     this.startingPurse = const PartyPurse.empty(),
@@ -68,7 +68,7 @@ class CharacterCreationRequest {
     this.spellsKnown = const [],
     this.spellsPrepared = const [],
     this.originFeats = const [],
-    this.baseSpeedFeet,
+    required this.baseSpeedFeet,
     this.startingSubclassRef,
     this.selectedFeatureOptions = const {},
   });
@@ -384,6 +384,7 @@ class Dnd5eCharacterFactory {
         spellSlots: startingSpellSlots,
       ),
       maxAttunementSlots: 3,
+      // Null request speed falls back to the species base speed.
       baseSpeedFeet: request.baseSpeedFeet ?? speciesTraits.baseSpeedFeet,
       rulesEdition: edition,
       customProperties: customProps,

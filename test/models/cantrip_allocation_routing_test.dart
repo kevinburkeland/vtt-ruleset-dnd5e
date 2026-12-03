@@ -36,6 +36,8 @@ void main() {
       );
 
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'tiefling_cleric', ruleset: RulesetVersion.v2024),
         name: 'Tiefling Cleric',
         speciesRef: const EntityReference.empty(
@@ -81,6 +83,8 @@ void main() {
       );
 
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'aasimar_wizard', ruleset: RulesetVersion.v2024),
         name: 'Aasimar Wizard',
         speciesRef: const EntityReference.empty(

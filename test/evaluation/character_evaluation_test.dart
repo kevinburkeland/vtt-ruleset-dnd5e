@@ -14,6 +14,8 @@ void main() {
 
     test('Calculates standard unarmored AC (10 + DEX)', () {
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'hero-1', ruleset: RulesetVersion.v2024),
         name: 'Rogue Hero',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -45,6 +47,8 @@ void main() {
 
     test('Plate Armor sets flat AC 18 and ignores DEX bonus', () {
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'hero-plate', ruleset: RulesetVersion.v2024),
         name: 'Knight',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -93,6 +97,8 @@ void main() {
     test('Medium Armor (Breastplate) caps DEX contribution at maxDexBonus (+2)',
         () {
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'hero-med', ruleset: RulesetVersion.v2024),
         name: 'Ranger',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -156,6 +162,8 @@ void main() {
         'Barbarian Unarmored Defense calculates 10 + DEX + CON (allows shield)',
         () {
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'barb-1', ruleset: RulesetVersion.v2024),
         name: 'Krag',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -207,6 +215,8 @@ void main() {
         'Monk Unarmored Defense calculates 10 + DEX + WIS (disallowed if shield equipped)',
         () {
       final characterNoShield = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'monk-1', ruleset: RulesetVersion.v2024),
         name: 'Li',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -240,6 +250,8 @@ void main() {
       expect(statsNoShield.armorClass, equals(16));
 
       final characterWithShield = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'monk-2', ruleset: RulesetVersion.v2024),
         name: 'Li With Shield',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -290,6 +302,8 @@ void main() {
         'Stat Overrides (Belt of Giant Strength) correctly override lower base stat when attuned',
         () {
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'hero-belt', ruleset: RulesetVersion.v2024),
         name: 'Thorek',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -338,6 +352,8 @@ void main() {
 
     test('Attunement item bonuses are ignored if item is not attuned', () {
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'hero-unattuned', ruleset: RulesetVersion.v2024),
         name: 'Unattuned Hero',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -387,6 +403,8 @@ void main() {
         () {
       // Base character: standard 3 slots
       final baseChar = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'hero-1', ruleset: RulesetVersion.v2024),
         name: 'Novice Hero',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -454,6 +472,8 @@ void main() {
         'Calculates Skill modifiers and Proficiency multipliers (Proficient & Expertise)',
         () {
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'rogue-expert', ruleset: RulesetVersion.v2024),
         name: 'Master Thief',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -500,6 +520,8 @@ void main() {
         'Subclass with attackAbilitySubstitution grant wielding magic weapon uses INT when INT > STR/DEX',
         () {
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'artisan-hero', ruleset: RulesetVersion.v2024),
         name: 'Gnome Crafter',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -578,6 +600,8 @@ void main() {
         'Handaxe (Thrown) uses STR whereas Dagger (Finesse, Thrown) uses DEX if DEX > STR',
         () {
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'ranger-skirmisher', ruleset: RulesetVersion.v2024),
         name: 'Skirmisher',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -657,6 +681,8 @@ void main() {
     });
       test('customProperties maxHp override overrides computed hit points', () {
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'override-hero', ruleset: RulesetVersion.v2024),
         name: 'Override Hero',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -688,6 +714,8 @@ void main() {
     test('Fix 5.2 Powerful Build: species with slug goliath gets Powerful Build; homebrew species with any other slug does not unless customProperties[powerfulBuild] is true', () {
       Character makeChar({required String speciesSlug, Map<String, dynamic> customProperties = const {}}) {
         return Character(
+          languages: const [],
+          baseSpeedFeet: null,
           id: const EntityId(slug: 'hero-pb', ruleset: RulesetVersion.v2024),
           name: 'Hero',
           speciesRef: EntityReference<DomainEntity>.empty(

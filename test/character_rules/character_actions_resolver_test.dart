@@ -76,6 +76,8 @@ void main() {
       );
 
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'vex', ruleset: RulesetVersion.v2024),
         name: 'Vex',
         rulesEdition: RulesetEdition.v2024,
@@ -219,6 +221,8 @@ void main() {
       for (final edition in [RulesetEdition.v2014, RulesetEdition.v2024]) {
         for (final (slug, name, subSlug, subName) in classConfigs) {
           final ch = Character(
+            languages: const [],
+            baseSpeedFeet: null,
             id: EntityId(slug: 'hero-$slug', ruleset: RulesetVersion.v2024),
             name: 'Hero $name',
             rulesEdition: edition,

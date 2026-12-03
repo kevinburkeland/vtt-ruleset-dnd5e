@@ -131,6 +131,8 @@ void main() {
 
     test('computes unarmored AC (10 + DEX mod)', () {
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-rogue', ruleset: RulesetVersion.v2024),
         name: 'Test Rogue',
         speciesRef: const EntityReference.empty(
@@ -169,6 +171,8 @@ void main() {
 
     test('computes Barbarian Unarmored Defense (10 + DEX + CON)', () {
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-barbarian', ruleset: RulesetVersion.v2024),
         name: 'Test Barbarian',
         speciesRef: const EntityReference.empty(
@@ -205,6 +209,8 @@ void main() {
 
     test('computes Medium Armor with DEX capped at +2, plus Shield', () {
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-cleric', ruleset: RulesetVersion.v2024),
         name: 'Test Cleric',
         speciesRef: const EntityReference.empty(
@@ -268,6 +274,8 @@ void main() {
     test('attunement requirement enforces stat bonus only when attuned', () {
       // Unattuned Ring of Protection
       final charUnattuned = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-fighter', ruleset: RulesetVersion.v2024),
         name: 'Test Fighter',
         speciesRef: const EntityReference.empty(
@@ -341,6 +349,8 @@ void main() {
 
     test('Gauntlets of Ogre Power overrides STR to 19 when attuned', () {
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-wizard', ruleset: RulesetVersion.v2024),
         name: 'Test Wizard',
         speciesRef: const EntityReference.empty(
@@ -393,6 +403,8 @@ void main() {
 
     test('finesse weapon picks DEX over STR when DEX is higher', () {
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-duelist', ruleset: RulesetVersion.v2024),
         name: 'Test Duelist',
         speciesRef: const EntityReference.empty(
@@ -448,6 +460,8 @@ void main() {
         'missing equipment reference falls back gracefully to UnresolvedReference stub without crash',
         () {
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-missing', ruleset: RulesetVersion.v2024),
         name: 'Test Missing Gear',
         speciesRef: const EntityReference.empty(
@@ -501,6 +515,8 @@ void main() {
         '4-Phase Pipeline: Phase A bounds scores [1, 30] and Phase B ingests embedded bonus scores',
         () {
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-phase-ab', ruleset: RulesetVersion.v2024),
         name: 'Phase AB Test',
         speciesRef: const EntityReference.empty(
@@ -554,6 +570,8 @@ void main() {
         '4-Phase Pipeline: Phase C applies additions then overrides then clamps ceiling',
         () {
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-phase-c', ruleset: RulesetVersion.v2024),
         name: 'Phase C Test',
         speciesRef: const EntityReference.empty(

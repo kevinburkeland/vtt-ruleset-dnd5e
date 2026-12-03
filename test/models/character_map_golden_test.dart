@@ -32,6 +32,8 @@ List<Map<String, dynamic>> _buildExistingTestCharacterMaps() {
 
   // 1. Minimal bare-bones character
   list.add(Character(
+    languages: const [],
+    baseSpeedFeet: null,
     id: const EntityId(slug: 'existing-minimal', ruleset: RulesetVersion.v2014),
     name: 'Minimal Hero',
     speciesRef: const EntityReference.empty(
@@ -50,6 +52,7 @@ List<Map<String, dynamic>> _buildExistingTestCharacterMaps() {
 
   // 2. Level 1 Fighter (2014) with armor and shield
   list.add(Character(
+    baseSpeedFeet: null,
     id: const EntityId(slug: 'existing-fighter-2014', ruleset: RulesetVersion.v2014),
     name: 'Fighter 2014',
     speciesRef: const EntityReference.empty(
@@ -102,6 +105,7 @@ List<Map<String, dynamic>> _buildExistingTestCharacterMaps() {
 
   // 3. Level 5 Rogue (2024) with DEX 18 unarmored
   list.add(Character(
+    baseSpeedFeet: null,
     id: const EntityId(slug: 'existing-rogue-2024', ruleset: RulesetVersion.v2024),
     name: 'Rogue 2024',
     speciesRef: const EntityReference.empty(
@@ -134,6 +138,8 @@ List<Map<String, dynamic>> _buildExistingTestCharacterMaps() {
 
   // 4. Multiclass Wizard 3 / Cleric 2 with spell slots
   list.add(Character(
+    languages: const [],
+    baseSpeedFeet: null,
     id: const EntityId(slug: 'existing-multiclass', ruleset: RulesetVersion.v2024),
     name: 'Mage Cleric',
     speciesRef: const EntityReference.empty(
@@ -184,6 +190,8 @@ List<Map<String, dynamic>> _buildExistingTestCharacterMaps() {
 
   // 5. Warlock 11 with Mystic Arcanum and customProperties['ac']
   list.add(Character(
+    languages: const [],
+    baseSpeedFeet: null,
     id: const EntityId(slug: 'existing-warlock-11', ruleset: RulesetVersion.v2024),
     name: 'Warlock Hero',
     speciesRef: const EntityReference.empty(
@@ -213,6 +221,8 @@ List<Map<String, dynamic>> _buildExistingTestCharacterMaps() {
 
   // 6. Barbarian with Unarmored Defense (10 + DEX + CON)
   list.add(Character(
+    languages: const [],
+    baseSpeedFeet: null,
     id: const EntityId(slug: 'existing-barbarian', ruleset: RulesetVersion.v2014),
     name: 'Barbarian Hero',
     speciesRef: const EntityReference.empty(
@@ -241,6 +251,8 @@ List<Map<String, dynamic>> _buildExistingTestCharacterMaps() {
 
   // 7. Monk with Unarmored Defense (10 + DEX + WIS)
   list.add(Character(
+    languages: const [],
+    baseSpeedFeet: null,
     id: const EntityId(slug: 'existing-monk', ruleset: RulesetVersion.v2024),
     name: 'Monk Hero',
     speciesRef: const EntityReference.empty(

@@ -14,6 +14,8 @@ void main() {
       resolver = InMemoryEntityResolver();
 
       baseWizard = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'alden', ruleset: RulesetVersion.v2024),
         name: 'Alden',
         speciesRef: const EntityReference.empty(
@@ -158,6 +160,8 @@ void main() {
     test('multiclass spell slots aggregate correctly (Wizard 3 / Paladin 2)',
         () {
       var char = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'gish', ruleset: RulesetVersion.v2024),
         name: 'Gish',
         speciesRef: const EntityReference.empty(

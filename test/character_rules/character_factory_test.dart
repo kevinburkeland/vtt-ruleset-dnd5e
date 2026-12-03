@@ -77,6 +77,8 @@ void main() {
 
       final result = Dnd5eCharacterFactory.createWithDiagnostics(
         CharacterCreationRequest(
+          languages: const [],
+          baseSpeedFeet: null,
           characterName: 'Alden Star',
           ruleset: RulesetVersion.v2014,
           rulesEdition: RulesetEdition.v2014,
@@ -150,6 +152,8 @@ void main() {
 
       final result = Dnd5eCharacterFactory.createWithDiagnostics(
         CharacterCreationRequest(
+          languages: const [],
+          baseSpeedFeet: null,
           characterName: 'Bryn',
           ruleset: RulesetVersion.v2024,
           rulesEdition: RulesetEdition.v2024,
@@ -196,6 +200,8 @@ void main() {
 
       final ch = Dnd5eCharacterFactory.create(
         CharacterCreationRequest(
+          languages: const [],
+          baseSpeedFeet: null,
           characterName: 'Nameless',
           speciesRef: EntityReference(
             refType: EntityType.species,
@@ -221,6 +227,7 @@ void main() {
       Dnd5eRuleset.install(const FakeDnd5eCatalog());
 
       final ch = Character(
+        languages: const [],
         id: const EntityId(slug: 'runner', ruleset: RulesetVersion.v2014),
         name: 'Runner',
         rulesEdition: RulesetEdition.v2014,

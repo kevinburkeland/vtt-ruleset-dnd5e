@@ -123,6 +123,8 @@ void main() {
           }
 
           final character = Character(
+            languages: const [],
+            baseSpeedFeet: null,
             id: EntityId(
               slug: 'char-$i',
               ruleset: edition == RulesetEdition.v2024
@@ -167,6 +169,8 @@ void main() {
 
     test('character with no classes has empty spellcastingModifiers', () {
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'empty-char', ruleset: RulesetVersion.v2024),
         name: 'Commoner',
         rulesEdition: RulesetEdition.v2024,
