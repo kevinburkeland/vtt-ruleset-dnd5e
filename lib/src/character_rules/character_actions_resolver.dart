@@ -236,7 +236,7 @@ class CharacterActionsResolver {
     ];
 
     return ResolvedCharacterActions(
-      allActions: all,
+      allActions: const [],
       actions: actionList,
       bonusActions: bonusActionList,
       reactions: reactionList,
