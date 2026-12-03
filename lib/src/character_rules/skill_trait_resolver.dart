@@ -495,7 +495,7 @@ class SkillTraitResolver {
             try {
               refGrants.add(FeatureGrant.fromMap(Map<String, dynamic>.from(g)));
             } catch (e) {
-              skippedGrants.add(SkippedSubraceGrant(
+              // skippedGrants.add(SkippedSubraceGrant(
                 rawGrant: Map<Object?, Object?>.from(g),
                 error: e.toString(),
               ));
