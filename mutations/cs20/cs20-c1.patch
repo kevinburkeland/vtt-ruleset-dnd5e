@@ -1,0 +1,31 @@
+From c3e7b453f315ba64a36656f6c6a598b49deedc51 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Thu, 3 Dec 2026 12:36:46 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20C1?=
+ =?UTF-8?q?=20re-introduce=20Common=20default=20in=20CharacterCreationRequ?=
+ =?UTF-8?q?est?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/src/character_rules/character_factory.dart | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/src/character_rules/character_factory.dart b/lib/src/character_rules/character_factory.dart
+index b40865b..a8c8e03 100644
+--- a/lib/src/character_rules/character_factory.dart
++++ b/lib/src/character_rules/character_factory.dart
+@@ -60,7 +60,7 @@ class CharacterCreationRequest {
+     this.skillProficiencies = const {},
+     this.savingThrowProficiencies = const {},
+     this.toolProficiencies = const [],
+-    this.languages = const [],
++    this.languages = const ['Common'],
+     this.startingEquipment = const [],
+     this.takesStartingWealth = false,
+     this.startingPurse = const PartyPurse.empty(),
+-- 
+2.53.0
+
