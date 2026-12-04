@@ -1542,7 +1542,7 @@ class Character extends TabletopCharacter {
       toolProficiencies: (map['toolProficiencies'] as List? ?? [])
           .whereType<String>()
           .toList(),
-      languages: (map['languages'] as List? ?? const [])
+      languages: (map['languages'] as List? ?? const ['Common'])
           .whereType<String>()
           .toList(),
       inventory: (map['inventory'] as List? ?? [])
