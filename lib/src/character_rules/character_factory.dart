@@ -127,7 +127,7 @@ class Dnd5eCharacterFactory {
       }
       if (finalBonusScores == const AbilityScores.zero() &&
           request.backgroundRef != null) {
-        final bgAbilities = request.backgroundRef!.customProperties['abilities'];
+        const Object? bgAbilities = null;
         if (bgAbilities is Map) {
           finalBonusScores = AbilityScores(
             strength: (bgAbilities['str'] as num?)?.toInt() ?? 0,
