@@ -99,8 +99,8 @@ jobs:
         run: ./scripts/test_check_fixture_commits.sh
 
       - name: 🔒 Verify Fixture Commits
-        # Baseline a8888fcf8b7100a29d24aa4d8b62ee8be670fab2 is the Network slice 1 start head.
-        run: python3 -I scripts/check_fixture_commits.py a8888fcf8b7100a29d24aa4d8b62ee8be670fab2 HEAD
+        # Baseline is the Network slice 2 start head; --slice names the slice whose rows may be used. Both move at the start of each slice.
+        run: python3 -I scripts/check_fixture_commits.py --slice net2 89bd99ffde4f6f31687a117e90f469cd141c63d7 HEAD
 
       - name: 🧪 Run Mutation Branch Script Self-Tests
         run: ./scripts/test_check_mutation_branches.sh
