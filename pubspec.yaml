@@ -11,7 +11,7 @@ dependencies:
   vtt_engine_core:
     git:
       url: https://github.com/kevinburkeland/vtt-engine-core.git
-      ref: ec9f155cbdce8315b0d84213842ddf8a22e46a66
+      ref: 07a3d4db0bef763b059453d79ae3d8d69e66f4ce
   meta: ^1.19.0
   collection: ^1.19.1
 
