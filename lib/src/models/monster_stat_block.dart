@@ -356,7 +356,7 @@ class MonsterStatBlock {
       maxHp: (map['maxHp'] as num?)?.toInt(),
       hitDice: map['hitDice']?.toString(),
       speed: map['speed']?.toString(),
-      strScore: (map['strScore'] as num?)?.toInt(),
+      strScore: (map['strScore'] as num?)?.toInt() ?? 10,
       dexScore: (map['dexScore'] as num?)?.toInt(),
       conScore: (map['conScore'] as num?)?.toInt(),
       intScore: (map['intScore'] as num?)?.toInt(),
