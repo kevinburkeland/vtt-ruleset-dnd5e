@@ -11,6 +11,15 @@ const _kStatBlockFactKeys = <String>[
   'maxHp',
   'hitDice',
   'crDisplay',
+  'strScore',
+  'dexScore',
+  'conScore',
+  'intScore',
+  'wisScore',
+  'chaScore',
+  'speed',
+  'senses',
+  'languages',
 ];
 
 const _kLegacyMonsterFactKeys = <String>[
@@ -33,6 +42,15 @@ Map<String, Object?> _fullStatBlockMap(int seed) => {
       'maxHp': 136,
       'hitDice': '16d10 + 48',
       'crDisplay': 'CR 8',
+      'strScore': 18,
+      'dexScore': 14,
+      'conScore': 16,
+      'intScore': 12,
+      'wisScore': 13,
+      'chaScore': 15,
+      'speed': '40 ft., fly 80 ft.',
+      'senses': 'darkvision 60 ft., passive Perception 15',
+      'languages': 'Common, Draconic',
       'attackBonus': 7,
       'damageDiceCount': 2,
       'damageDiceSides': 8,
@@ -72,6 +90,24 @@ Object? _readStatBlockFact(MonsterStatBlock sb, String key) {
       return sb.hitDice;
     case 'crDisplay':
       return sb.crDisplay;
+    case 'strScore':
+      return sb.strScore;
+    case 'dexScore':
+      return sb.dexScore;
+    case 'conScore':
+      return sb.conScore;
+    case 'intScore':
+      return sb.intScore;
+    case 'wisScore':
+      return sb.wisScore;
+    case 'chaScore':
+      return sb.chaScore;
+    case 'speed':
+      return sb.speed;
+    case 'senses':
+      return sb.senses;
+    case 'languages':
+      return sb.languages;
     default:
       throw ArgumentError('Unknown stat block fact key: $key');
   }
