@@ -1,0 +1,29 @@
+From 73f24db1cdac910b8497eb85d5d296c86586ecab Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Fri, 4 Dec 2026 13:18:27 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20RD2?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/src/models/monster_stat_block.dart | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/src/models/monster_stat_block.dart b/lib/src/models/monster_stat_block.dart
+index 2baa577..65c7520 100644
+--- a/lib/src/models/monster_stat_block.dart
++++ b/lib/src/models/monster_stat_block.dart
+@@ -356,7 +356,7 @@ class MonsterStatBlock {
+       maxHp: (map['maxHp'] as num?)?.toInt(),
+       hitDice: map['hitDice']?.toString(),
+       speed: map['speed']?.toString(),
+-      strScore: (map['strScore'] as num?)?.toInt(),
++      strScore: (map['strScore'] as num?)?.toInt() ?? 10,
+       dexScore: (map['dexScore'] as num?)?.toInt(),
+       conScore: (map['conScore'] as num?)?.toInt(),
+       intScore: (map['intScore'] as num?)?.toInt(),
+-- 
+2.53.0
+

@@ -1,0 +1,29 @@
+From 4b23df454d9fa34e5e8e0ac2906007e7918d2658 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Fri, 4 Dec 2026 13:11:59 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20RC1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/src/character_rules/character_factory.dart | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/src/character_rules/character_factory.dart b/lib/src/character_rules/character_factory.dart
+index bb54123..a2370a3 100644
+--- a/lib/src/character_rules/character_factory.dart
++++ b/lib/src/character_rules/character_factory.dart
+@@ -127,7 +127,7 @@ class Dnd5eCharacterFactory {
+       }
+       if (finalBonusScores == const AbilityScores.zero() &&
+           request.backgroundRef != null) {
+-        final bgAbilities = request.backgroundRef!.customProperties['abilities'];
++        const Object? bgAbilities = null;
+         if (bgAbilities is Map) {
+           finalBonusScores = AbilityScores(
+             strength: (bgAbilities['str'] as num?)?.toInt() ?? 0,
+-- 
+2.53.0
+

@@ -1,0 +1,34 @@
+From 0ec7044479571ecbcdce34dfc1bbbe68d6745aee Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Fri, 4 Dec 2026 13:11:55 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20RS1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/src/character_rules/skill_trait_resolver.dart | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/lib/src/character_rules/skill_trait_resolver.dart b/lib/src/character_rules/skill_trait_resolver.dart
+index ee18f0e..1675bf7 100644
+--- a/lib/src/character_rules/skill_trait_resolver.dart
++++ b/lib/src/character_rules/skill_trait_resolver.dart
+@@ -494,11 +494,8 @@ class SkillTraitResolver {
+           if (g is Map) {
+             try {
+               refGrants.add(FeatureGrant.fromMap(Map<String, dynamic>.from(g)));
+-            } catch (e) {
+-              skippedGrants.add(SkippedSubraceGrant(
+-                rawGrant: Map<Object?, Object?>.from(g),
+-                error: e.toString(),
+-              ));
++            } catch (_) {
++              // mutation RS1: skip malformed grant silently
+             }
+           }
+         }
+-- 
+2.53.0
+
