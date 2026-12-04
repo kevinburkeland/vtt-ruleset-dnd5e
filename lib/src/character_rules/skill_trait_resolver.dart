@@ -494,11 +494,8 @@ class SkillTraitResolver {
           if (g is Map) {
             try {
               refGrants.add(FeatureGrant.fromMap(Map<String, dynamic>.from(g)));
-            } catch (e) {
-              skippedGrants.add(SkippedSubraceGrant(
-                rawGrant: Map<Object?, Object?>.from(g),
-                error: e.toString(),
-              ));
+            } catch (_) {
+              // mutation RS1: skip malformed grant silently
             }
           }
         }
