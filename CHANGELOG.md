@@ -3,6 +3,9 @@
 One line per slice, newest first. Each line: date, slice name, what changed for a user or a developer.
 Work before Map slice 1.1 (hardening passes 0 to 12) is in the git history.
 
+## 2026-12-09
+- Network slice 5: Step 1 verify zero net4 mutation branches, update dev_dependency test floor to ^1.34.0 for the 14-day dependency look-ahead, and advance the fixture commit check baseline to the Network slice 5 start head (--slice net5) (Fixes 1.1-1.3).
+
 ## 2026-12-07
 - Network slice 4: Step 3 re-pin vtt_engine_core to ae3aed4124edddbfce22e5d2d642b57451444535 for CampaignProfile.partyLoot and bounded changeLog (Fix 3.2).
 - Network slice 4: Step 1 verify zero net3 mutation branches, confirm 14-day dependency look-ahead passes, and advance the fixture commit check baseline to the Network slice 4 start head (--slice net4) (Fixes 1.1-1.3).
