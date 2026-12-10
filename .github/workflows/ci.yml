@@ -33,7 +33,14 @@ jobs:
         run: dart analyze --fatal-infos
 
       - name: 🔒 Verify Strict Analysis Canary
-        run: ./scripts/check_strict_analysis.sh
+        run: |
+          set -o pipefail
+          ./scripts/check_strict_analysis.sh | tee "$RUNNER_TEMP/strict_gate.txt"
+          last="$(tail -n 1 "$RUNNER_TEMP/strict_gate.txt")"
+          case "$last" in
+            OK:*) ;;
+            *) echo "FAIL: strict gate did not print its OK line (last line: '$last')"; exit 1 ;;
+          esac
 
       - name: 🧪 Execute Unit Tests with Coverage
         run: dart test --coverage=coverage
@@ -99,8 +106,8 @@ jobs:
         run: ./scripts/test_check_fixture_commits.sh
 
       - name: 🔒 Verify Fixture Commits
-        # Baseline is the Network slice 6 start head; --slice names the slice whose rows may be used. Both move at the start of each slice.
-        run: python3 -I scripts/check_fixture_commits.py --slice net6 88a814d779b3aa76a9f428afeab35733d9656ebc HEAD
+        # Baseline is the Review fix slice 1 start head; --slice names the slice whose rows may be used. Both move at the start of each slice.
+        run: python3 -I scripts/check_fixture_commits.py --slice rfix1 03b2c19c7b1899f3b66d84a88b2d0376e637914d HEAD
 
       - name: 🧪 Run Mutation Branch Script Self-Tests
         run: ./scripts/test_check_mutation_branches.sh
