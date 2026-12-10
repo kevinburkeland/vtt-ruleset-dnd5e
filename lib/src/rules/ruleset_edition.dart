@@ -76,7 +76,7 @@ extension RulesetEdition5eExtension on RulesetEdition {
 
   /// System Reference Document citation.
   String get srdCitation => switch (this) {
-        RulesetEdition.v2014 => 'System Reference Document 5.1 (CC-BY-4.0)',
+        RulesetEdition.v2014 => 'Systems Reference Document 5.1 (OGL 1.0a / CC-BY-4.0)',
         RulesetEdition.v2024 => 'System Reference Document 5.2.1 (CC-BY-4.0)',
       };
 }
