@@ -31,7 +31,7 @@ lib/src/progression/character_progression_engine.dart	65.5
 lib/src/progression/level_up_rules.dart	100.0
 lib/src/rules/dnd_ruleset_strategy.dart	56.3
 lib/src/rules/ruleset_context.dart	95.8
-lib/src/rules/ruleset_edition.dart	54.5
+lib/src/rules/ruleset_edition.dart	63.6
 lib/src/simulation/dnd_5e_dpr_simulation_strategy.dart	100.0
 lib/src/spellcasting/class_spellcaster_profile.dart	100.0
 lib/src/spellcasting/spell_allocation_validator.dart	97.5

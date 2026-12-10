@@ -53,11 +53,9 @@ class Dnd5eRulesetModule implements IRulesetModule<Character> {
       edition == RulesetEdition.v2024 ? 'SRD 5.2.1' : 'SRD 5.1';
 
   @override
-  String? get legalCitation => srdCitation;
+  String? get legalCitation => edition.srdCitation;
 
-  String get srdCitation => edition == RulesetEdition.v2024
-      ? 'System Reference Document 5.2.1 (CC-BY-4.0)'
-      : 'Systems Reference Document 5.1 (OGL 1.0a / CC-BY-4.0)';
+  String get srdCitation => edition.srdCitation;
 
   @override
   IAttributeSystem get attributeSystem => const Dnd5eAttributeSystem();
