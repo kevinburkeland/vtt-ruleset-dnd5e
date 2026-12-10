@@ -1,0 +1,29 @@
+From 4af0575b3266cb2861f92fad51c74fcdfa97426a Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Thu, 10 Dec 2026 14:51:55 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20C1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/src/rules/ruleset_edition.dart | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/src/rules/ruleset_edition.dart b/lib/src/rules/ruleset_edition.dart
+index 7d235b5..256db89 100644
+--- a/lib/src/rules/ruleset_edition.dart
++++ b/lib/src/rules/ruleset_edition.dart
+@@ -76,7 +76,7 @@ extension RulesetEdition5eExtension on RulesetEdition {
+ 
+   /// System Reference Document citation.
+   String get srdCitation => switch (this) {
+-        RulesetEdition.v2014 => 'System Reference Document 5.1 (CC-BY-4.0)',
++        RulesetEdition.v2014 => 'Systems Reference Document 5.1 (OGL 1.0a / CC-BY-4.0)',
+         RulesetEdition.v2024 => 'System Reference Document 5.2.1 (CC-BY-4.0)',
+       };
+ }
+-- 
+2.53.0
+
